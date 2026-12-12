@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#08060f">
-<meta name="description" content="An unofficial 3D guide to every MacBook, with Egypt prices from Tradeline, Linkem and Dubai Phone checked on 12 December 2026. Not affiliated with Apple.">
+<meta name="description" content="An unofficial guide to every MacBook, with real product photos, the stores that sell them in Egypt, and EGP prices from Tradeline, Linkem, Switch Plus and Dubai Phone checked on 12 December 2026. Not affiliated with Apple.">
 <title>Mac / Guide | The MacBook catalogue</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=">
 <link rel="stylesheet" href="fonts.css">
@@ -259,8 +259,41 @@ body:not(.still) .product img{opacity:0}
 .credit a{color:#e6d4ff;text-decoration:none;border-bottom:1px solid rgba(180,41,255,.45)}
 .credit a:hover{color:#fff;border-color:#c04bff}
 </style>
+<script defer src="photos.js"></script>
 <script defer src="s3d.js"></script>
 <script defer src="app.js"></script>
+<style>
+/* ---------- where to buy ---------- */
+.shops{display:grid;gap:14px}
+.shop{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1d1729,#120f1a);padding:15px 15px 8px}
+.shop-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.shop-head h3{margin:0;font-size:21px;letter-spacing:-.035em}
+.shop-role{font:10.5px var(--mono);color:#efd7ff;border:1px solid #b483ff66;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.shop-meta{margin:9px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.shop-meta a{color:var(--violet);text-decoration:none}
+.shop-models{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.shop details{margin-top:8px;border-top:1px solid var(--line)}
+.shop summary{min-height:46px;display:flex;align-items:center;color:#e6d5ff;font-weight:700;font-size:13px;cursor:pointer}
+.branch-list{list-style:none;margin:0;padding:0 0 6px}
+.branch{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-top:1px solid #ffffff10}
+.branch b{display:block;font-size:14px;font-weight:650;line-height:1.3}
+.branch span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.branch a{flex:none;font-size:11.5px;color:var(--violet);min-height:38px;display:inline-flex;align-items:center;padding-inline:10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;white-space:nowrap}
+.shop-note{font-size:12.5px;margin-top:16px}
+@media(min-width:741px){.shops{grid-template-columns:1fr 1fr}}
+/* ---------- photo tab on the device figure ---------- */
+.media-tabs{display:flex;gap:6px}
+.media-tabs button{min-height:32px;padding:0 12px;border-radius:9px;border:1px solid rgba(180,41,255,.34);background:rgba(24,10,44,.7);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d9c3f6}
+.media-tabs button[aria-pressed=true]{background:#3a2260;border-color:#cf9eff;color:#fff}
+.media-photo{display:none;padding:6px 8px 34px;background:radial-gradient(ellipse at 50% 45%,rgba(86,26,150,.3),rgba(10,7,18,.6) 70%)}
+.device-3d[data-media=photo] #inspector{display:none}
+.device-3d[data-media=photo] .media-photo{display:block}
+.device-3d[data-media=photo] .media-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.device-3d.no-photo .media-tabs{opacity:.45}
+.photo-credit{margin:8px 0 0;font-size:11px;color:var(--muted)}
+.photo-credit a{color:var(--violet)}
+.tile-photo img{width:100%;height:100%;object-fit:contain;min-height:0}
+</style>
 </head>
 <body id="top" class="still">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -268,7 +301,7 @@ body:not(.still) .product img{opacity:0}
 <header class="nav">
   <div class="shell navinner">
     <a class="brand" href="#top" dir="ltr"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=" width="22" height="22" alt="Apple"><span>Mac<span class="slash">/</span>Guide</span></a>
-    <nav><a href="#details" data-t="models">Lineup</a><a href="#device" data-t="compare">Specs</a></nav>
+    <nav><a href="#details" data-t="models">Lineup</a><a href="#device" data-t="compare">Specs</a><a href="#shops" data-t="buy">Where to buy</a></nav>
     <button id="language" type="button" aria-label="Switch to Arabic" lang="ar">عربي</button>
   </div>
 </header>
@@ -317,8 +350,16 @@ body:not(.still) .product img{opacity:0}
     <p class="lead" data-t="priceText">Apple Egypt lists the models and points to local resellers, but publishes no EGP prices. These are snapshots from seller pages checked on 12 December 2026. A dash means no local price was verified for that configuration.</p>
     <div id="offers" class="offers-list"></div>
   </section>
+  <section class="shell bloc" id="shops">
+    <div class="label"><i></i><span data-t="shopTag">04 / Where to buy</span></div>
+    <h2 data-t="shopHeading">Where to buy them.</h2>
+    <p class="lead" data-t="shopText">Apple has no online store in Egypt: its own Where to shop page sends buyers to four resellers. These are the stores those resellers publish, copied from their own locators on 12 December 2026.</p>
+    <div class="filters" id="gov" role="group" aria-label="Governorate"></div>
+    <div id="shops-list" class="shops"></div>
+    <p class="lead shop-note" data-t="shopNote">Branches, addresses and phones come from each reseller's own store locator. Stock differs by store, so call before travelling.</p>
+  </section>
   <section id="sources" class="shell bloc source-block">
-    <div class="label"><i></i><span data-t="sourceTag">04 / Sources</span></div>
+    <div class="label"><i></i><span data-t="sourceTag">05 / Sources</span></div>
     <h2 data-t="sourceTitle">Where the numbers come from.</h2>
     <div id="sources-list" class="source-list"></div>
     <p class="lead source-note" data-t="sourceText">Specs are Apple Egypt's own specification pages. USD figures are Apple US starting prices for that chip and display option, not currency conversions. EGP figures are seller listings for the exact configuration named beside them.</p>
