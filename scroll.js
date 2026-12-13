@@ -147,12 +147,20 @@
     document.documentElement.classList.add('has-motion');
   }
 
+  function loadTeardown() {
+    var s = document.createElement('script');
+    s.src = 'explode.js';
+    s.defer = true;
+    s.onerror = function () { /* no teardown: the page stays as it is */ };
+    document.head.appendChild(s);
+  }
+
   function loadGsap() {
     var files = ['https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
                  'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'];
     var i = 0;
     (function next() {
-      if (i >= files.length) { boot(); return; }
+      if (i >= files.length) { boot(); loadTeardown(); return; }
       var s = document.createElement('script');
       s.src = files[i++];
       s.async = false;
