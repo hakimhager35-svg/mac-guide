@@ -4,6 +4,23 @@
    Everything here is additive: if GSAP is missing, or the visitor asked for
    reduced motion, the page is exactly the static page it was before. */
 (function () {
+  /* The hero: give the headline its own band so it never sits on the machine's
+     own readout. Pure layout, so it applies with or without motion. */
+  var HERO_CSS = '@media(min-width:741px){'
+    + '.hero{max-width:520px!important;margin-inline:0!important;text-align:start!important;padding:clamp(40px,7svh,86px) 0 0 clamp(20px,4vw,56px)!important}'
+    + '.hero .label{justify-content:flex-start!important}'
+    + '.hero h1{font-size:clamp(34px,4.1vw,58px)!important;max-width:20ch!important;letter-spacing:-.05em!important;margin:10px 0 10px!important;line-height:1.02!important}'
+    + '.hero p{margin:0!important;max-width:34ch!important;font-size:14px!important;line-height:1.55!important}'
+    + '}'
+    + '@media(max-width:740px){.hero{padding-top:clamp(54px,7.6svh,74px)!important}'
+    + '.hero h1{font-size:clamp(30px,7.2vw,44px)!important;line-height:1.14!important;max-width:22ch!important}'
+    + '.hero p{font-size:13px!important;max-width:26ch!important;line-height:1.45!important}'
+    + '.keyhint{bottom:auto!important;top:calc(33% - 34px)!important}}';
+  var st = document.createElement('style');
+  st.id = 'hero-fit';
+  st.textContent = HERO_CSS;
+  document.head.appendChild(st);
+
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { document.documentElement.classList.add('no-motion'); return; }
 
