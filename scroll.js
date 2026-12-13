@@ -1,3 +1,4 @@
+/* build 2 */
 /* Mac / Guide — scroll choreography.
    GSAP + ScrollTrigger drive the page: sections rise in with depth, the card
    photos parallax, the prices sweep, the chapter readout follows the scroll.
