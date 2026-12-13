@@ -1,7 +1,7 @@
 /* Mac / Guide — service worker.
    Precaches the page on the first visit so the site opens with no connection. */
-const CACHE = 'mac-guide-v3';
-const ASSETS = ["index.html","./","app.js","photos.js","fonts.css","s3d.js","scroll.js"];
+const CACHE = 'mac-guide-v4';
+const ASSETS = ["index.html","./","app.js","photos.js","fonts.css","s3d.js","scroll.js","story.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
