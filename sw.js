@@ -1,7 +1,7 @@
 /* Mac / Guide — service worker.
    Precaches the page on the first visit so the site opens with no connection. */
-const CACHE = 'mac-guide-v2';
-const ASSETS = ["index.html","./","app.js","photos.js","fonts.css","s3d.js"];
+const CACHE = 'mac-guide-v3';
+const ASSETS = ["index.html","./","app.js","photos.js","fonts.css","s3d.js","scroll.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -30,8 +30,16 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
+    /* network first, so a new deploy lands on the next visit; the cached page
+       is the fallback when there is no connection. */
     e.respondWith(
-      caches.match('index.html').then((hit) => hit || fetch(req).then((res) => stash(req, res)))
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put('index.html', copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match('index.html').then((hit) => hit || caches.match('./')))
     );
     return;
   }
