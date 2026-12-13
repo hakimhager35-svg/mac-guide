@@ -150,7 +150,7 @@
 
   function loadTeardown() {
     var s = document.createElement('script');
-    s.src = 'explode.js';
+    s.src = 'story.js';
     s.defer = true;
     s.onerror = function () { /* no teardown: the page stays as it is */ };
     document.head.appendChild(s);
